@@ -1,0 +1,18 @@
+{
+  "songs": [
+    {
+      "title": "Heroes Tonight",
+      "artist": "Janji",
+      "difficulty": 15.8,
+      "fileName": "Heroes_Tonight.mp3",
+      "videoFileName": "Heroes_Tonight.mp4"
+    },
+    {
+      "title": "Different Heaven",
+      "artist": "Nekozilla",
+      "difficulty": 12.8,
+      "fileName": "Different_Heaven.mp3",
+      "videoFileName": "Different_Heaven.mp4"
+    }
+  ]
+}
