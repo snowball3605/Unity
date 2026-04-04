@@ -32,6 +32,8 @@ public class ResultManager : MonoBehaviour
             SelectedSong.song.SaveHighScore(GameResult.score);
             SelectedSong.song.SaveHighCombo(GameResult.combo);
             SelectedSong.song.SaveHighRank(GameResult.rank, GameResult.score);
+            
+        string rank = GetRank();
 
         // 顯示結算資料
         songTitleText.text = GameResult.songTitle;
@@ -40,8 +42,8 @@ public class ResultManager : MonoBehaviour
         goodText.text = $"GOOD     {GameResult.goodCount}";
         badText.text = $"BAD      {GameResult.badCount}";
         missText.text = $"MISS     {GameResult.missCount}";
-        rankText.text  = GetRank();
-        rankPlus.text = PlusRank();
+        rankText.text  = rank;
+        rankPlus.text = PlusRank(rank);
 
         if (GameResult.missCount + GameResult.badCount + GameResult.goodCount == 0)
         {
@@ -106,6 +108,7 @@ public class ResultManager : MonoBehaviour
 
     public string GetRank()
     {
+        
         int total = GameResult.perfectCount + GameResult.goodCount 
                                             + GameResult.badCount + GameResult.missCount;
         if (total == 0) return "??";
@@ -122,80 +125,83 @@ public class ResultManager : MonoBehaviour
         //     return "C";
         if (GameResult.score >= 1000000 && GameResult.missCount == 0)
         {
-            rankText.color = new Color(255, 187, 0);
+            rankText.color = ColorManager.YELLO;
             rankText.autoSizeTextContainer = true;
             return "SSS";
         }
         else if (GameResult.score >= 950000)
         {
-            rankText.color = new Color(255, 187, 0);
+            rankText.color = ColorManager.YELLO;
             return "SS";
         }
         else if (GameResult.score >= 900000)
         {
-            rankText.color = new Color(255, 187, 0);
+            rankText.color = ColorManager.YELLO;
             return "S";
         }
         else if (GameResult.score >= 850000)
         {
-            rankText.color = new Color(255, 60, 0);
+            rankText.color = ColorManager.RED;
             rankText.autoSizeTextContainer = true;
             return "AAA";
         }
         else if (GameResult.score >= 840000)
         {
-            rankText.color = new Color(255, 60, 0);
+            rankText.color = ColorManager.RED;
             return "AA";
         }
         else if (GameResult.score >= 800000)
         {
-            rankText.color = new Color(255, 60, 0);
+            rankText.color = ColorManager.RED;
             return "A";
         }
         else if (GameResult.score >= 780000)
         {
-            rankText.color = new Color(0, 170, 255);
+            rankText.color = ColorManager.BLUE;
             rankText.autoSizeTextContainer = true;
             return "BBB";
         }
         else if (GameResult.score >= 750000)
         {
-            rankText.color = new Color(0, 170, 255);
+            rankText.color = ColorManager.BLUE;
             return "BB";
         }
         else if (GameResult.score >= 700000)
         {
-            rankText.color = new Color(0, 170, 255);
+            rankText.color = ColorManager.BLUE;
             return "B";
         }
         else if (GameResult.score >= 650000)
         {
-            rankText.color = new Color(0, 255, 13);
+            rankText.color = ColorManager.GREEN;
             return "C";
         }
         else if (GameResult.score >= 600000)
         {
-            rankText.color = new Color(0, 255, 13);
+            rankText.color = ColorManager.GREEN;
             return "D";
         }
         else if (GameResult.score >= 550000)
         {
+            rankText.color = ColorManager.WHITE;
             return "E";
         }
         else if (GameResult.score >= 500000)
         {
+            rankText.color = ColorManager.WHITE;
             return "F";
         }
         else
         {
+            rankText.color = ColorManager.WHITE;
             return "Z";
         }
 
     }
 
-    public string PlusRank()
+    public string PlusRank(string rank)
     {
-        switch (GetRank())
+        switch (rank)
         {
             case "SSS":
                 if (GameResult.score >= 1067000) 

@@ -29,12 +29,6 @@ public class Note : MonoBehaviour
         // 加這一行
         fallSpeed = NoteSpeedManager.GetNoteSpeed();
     }
-    
-    void Update()
-    {
-        if (isHit || isMissed) return;
-        rt.anchoredPosition += Vector2.down * fallSpeed * Time.deltaTime;
-    }
 
     // 更新音符的視覺外觀
     public void SetupVisual(float fallSpeed)
